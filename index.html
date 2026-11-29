@@ -13,9 +13,14 @@
 </head>
 <body>
 <header>
-  <input id="search" type="search" placeholder="Ψάξε πελάτη…" autocomplete="off" autocorrect="off">
+  <input id="search" type="search" placeholder="Ψάξε πελάτη ή πρακτορείο…" autocomplete="off" autocorrect="off">
   <button id="add" class="primary" aria-label="Νέος πελάτης">＋</button>
   <button id="menu" aria-label="Εισαγωγή και αντίγραφο">⋯</button>
+  <nav id="tabs">
+    <button data-tab="">Όλοι</button>
+    <button data-tab="agency">Πρακτορεία</button>
+    <button data-tab="client">Πελάτες</button>
+  </nav>
 </header>
 
 <main>
@@ -32,7 +37,8 @@
 <dialog id="editDlg">
   <form id="editForm">
     <h2 id="editTitle"></h2>
-    <label>Όνομα πελάτη<input id="fName" required></label>
+    <label>Όνομα<input id="fName" required></label>
+    <label>Κατηγορία<select id="fCat"><option value="client">Πελάτης</option><option value="agency">Πρακτορείο</option></select></label>
     <label>Σημείωση<input id="fNote"></label>
     <label>Τοποθεσία (συντεταγμένες, link ή διεύθυνση)<textarea id="fLoc" rows="2"></textarea></label>
     <button type="button" id="here">📍 Είμαι εδώ τώρα</button>

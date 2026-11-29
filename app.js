@@ -13,6 +13,7 @@ try { places = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { places
 let selected = [];   // ids με τη σειρά που επιλέχθηκαν
 let editing = null;
 let fixed = null;    // συντεταγμένες από το "Είμαι εδώ"
+let tab = '';        // '' = όλοι, 'agency' ή 'client'
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(places)); }
@@ -23,17 +24,20 @@ const byId = id => places.find(p => p.id === id);
 
 function render() {
   const term = $('search').value;
-  const shown = places.filter(p => matches(p, term)).sort((a, b) => a.name.localeCompare(b.name, 'el'));
+  // Η αναζήτηση ψάχνει πάντα και στις δύο κατηγορίες.
+  const searching = term.trim() !== '';
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === (searching ? '' : tab)));
+  const shown = places.filter(p => searching ? matches(p, term) : !tab || catOf(p) === tab).sort((a, b) => a.name.localeCompare(b.name, 'el'));
   $('list').replaceChildren(...shown.map(p => {
     const pos = selected.indexOf(p.id);
-    const sub = [p.note, !hasCoords(p) && '⚠ χωρίς συντεταγμένες'].filter(Boolean).join(' · ');
+    const sub = [catOf(p) === 'agency' && '🚚 Πρακτορείο', p.note, !hasCoords(p) && '⚠ χωρίς συντεταγμένες'].filter(Boolean).join(' · ');
     return el('li', { className: pos >= 0 ? 'on' : '' },
       el('button', { className: 'pick', ariaLabel: 'Επιλογή ' + p.name, textContent: pos >= 0 ? pos + 1 : '', onclick: () => toggle(p.id) }),
       el('div', { className: 'info', onclick: () => openEdit(p) }, el('b', { textContent: p.name }), el('small', { textContent: sub })),
       el('a', { className: 'go', href: placeUrl(p), target: '_blank', rel: 'noopener', textContent: 'Πάμε ➜' }));
   }));
   $('empty').hidden = shown.length > 0;
-  $('empty').textContent = places.length ? 'Δεν βρέθηκε κανείς.' : 'Δεν έχεις πελάτες ακόμα.\nΠάτα ＋ ή κάνε εισαγωγή από το ⋯';
+  $('empty').textContent = places.length ? (searching ? 'Δεν βρέθηκε κανείς.' : 'Δεν υπάρχει κανείς σε αυτή την κατηγορία.') : 'Δεν έχεις πελάτες ακόμα.\nΠάτα ＋ ή κάνε εισαγωγή από το ⋯';
   $('bar').hidden = !selected.length;
   $('count').textContent = selected.length + (selected.length === 1 ? ' επιλεγμένος' : ' επιλεγμένοι');
 }
@@ -53,6 +57,7 @@ function openEdit(p) {
   $('editTitle').textContent = p ? 'Επεξεργασία' : 'Νέος πελάτης';
   $('fName').value = p ? p.name : $('search').value;
   $('fNote').value = p ? p.note : '';
+  $('fCat').value = p ? catOf(p) : (tab || 'client');
   $('fLoc').value = p ? locText(p) : '';
   $('del').hidden = !p;
   describe();
@@ -96,7 +101,7 @@ $('editForm').onsubmit = ev => {
     if (fixed) Object.assign(loc, { lat: fixed.lat, lng: fixed.lng });
     if (!text) loc.query = name;
   }
-  const data = { name, note: $('fNote').value.trim(), ...loc };
+  const data = { name, note: $('fNote').value.trim(), cat: $('fCat').value, ...loc };
   if (editing) Object.assign(editing, data);
   else places.push({ id: newId(), ...data });
   save();
@@ -243,6 +248,7 @@ $('export').onclick = async () => {
 $('menu').onclick = () => { stats(); $('menuDlg').showModal(); };
 $('add').onclick = () => openEdit(null);
 $('search').oninput = render;
+document.querySelectorAll('#tabs button').forEach(b => { b.onclick = () => { tab = b.dataset.tab; $('search').value = ''; render(); }; });
 document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
 
 render();

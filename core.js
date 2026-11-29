@@ -11,7 +11,7 @@ function fold(s) {
     .replace(/[α-ω]/g, c => GREEKLISH[c] || c)
     .replace(/ou/g, 'u').replace(/ei|oi/g, 'i').replace(/ai/g, 'e')
     .replace(/mp/g, 'b').replace(/nt/g, 'd').replace(/gk|gg/g, 'g')
-    .replace(/ph/g, 'f').replace(/ks/g, 'x').replace(/ch|h/g, 'x')
+    .replace(/ck/g, 'k').replace(/ph/g, 'f').replace(/ks/g, 'x').replace(/ch|h/g, 'x')
     .replace(/yi/g, 'gi').replace(/y/g, 'i').replace(/w/g, 'o').replace(/b/g, 'v')
     .replace(/(.)\1+/g, '$1');
 }
@@ -112,7 +112,7 @@ function importPlaces(text) {
     return list.filter(p => p && p.name).map(p => {
       const c = validCoords(p.lat, p.lng);
       return { name: String(p.name), note: String(p.note || ''), lat: c ? c.lat : null, lng: c ? c.lng : null,
-        url: String(p.url || ''), query: String(p.query || '') };
+        url: String(p.url || ''), query: String(p.query || ''), cat: catOf(p) };
     });
   }
   const rows = parseCSV(t);
@@ -127,6 +127,8 @@ function importPlaces(text) {
       lat: loc.lat, lng: loc.lng, url: loc.url, query: loc.query || title };
   }).filter(p => p.name);
 }
+
+function catOf(p) { return p.cat === 'agency' ? 'agency' : 'client'; }
 
 const hasCoords = p => p.lat !== null && p.lng !== null;
 const destText = p => hasCoords(p) ? `${p.lat},${p.lng}` : p.query;
