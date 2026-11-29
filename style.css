@@ -22,7 +22,8 @@ li.on .pick { background: var(--accent); border-color: var(--accent); }
 .go { flex: none; background: var(--bg); }
 .go.primary { background: var(--accent); border-color: var(--accent); }
 #empty { text-align: center; padding: 30px 10px; white-space: pre-line; }
-#count { flex: 1; }
+#count { flex: 1; min-width: 0; font-size: 14px; }
+footer button { white-space: nowrap; }
 dialog { width: min(94vw, 460px); max-height: 88vh; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
 dialog::backdrop { background: #000a; }
 dialog h2 { margin: 0 0 10px; font-size: 19px; }
@@ -36,4 +37,4 @@ label input:not([type=checkbox]), label textarea, label select { display: block;
 #tabs button.on { background: var(--accent); border-color: var(--accent); font-weight: 600; }
 #stops li span { flex: 1; min-width: 0; }
 #stops button { padding: 6px 11px; background: var(--bg); }
-#optimize, #export, .filebtn, #legs .go { display: block; width: 100%; margin-bottom: 8px; color: var(--text); }
+#optimize, #shareAll, #export, .filebtn, #legs .go { display: block; width: 100%; margin-bottom: 8px; color: var(--text); }

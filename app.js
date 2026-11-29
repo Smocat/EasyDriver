@@ -233,9 +233,11 @@ $('file').onchange = async ev => {
   alert(report.join('\n'));
 };
 
-$('export').onclick = async () => {
-  const name = `easydriver-${new Date().toISOString().slice(0, 10)}.json`;
-  const file = new File([JSON.stringify({ places }, null, 1)], name, { type: 'application/json' });
+// Ανοίγει το μενού κοινοποίησης του κινητού· αν δεν υπάρχει, κατεβάζει το αρχείο.
+async function sendFile(list, label) {
+  const name = `easydriver-${label}-${new Date().toISOString().slice(0, 10)}.json`;
+  const data = list.map(({ id, ...p }) => p);
+  const file = new File([JSON.stringify({ places: data }, null, 1)], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; }
     catch (e) { if (e.name === 'AbortError') return; }
@@ -243,7 +245,11 @@ $('export').onclick = async () => {
   const a = el('a', { href: URL.createObjectURL(file), download: name });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-};
+}
+
+$('send').onclick = () => sendFile(selected.map(byId), 'epilogi');
+$('shareAll').onclick = () => sendFile(places, 'lista');
+$('export').onclick = () => sendFile(places, 'antigrafo');
 
 $('menu').onclick = () => { stats(); $('menuDlg').showModal(); };
 $('add').onclick = () => openEdit(null);

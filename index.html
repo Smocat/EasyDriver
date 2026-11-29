@@ -30,7 +30,8 @@
 
 <footer id="bar" hidden>
   <span id="count"></span>
-  <button id="clear">Καθαρισμός</button>
+  <button id="clear" aria-label="Καθαρισμός επιλογής">✕</button>
+  <button id="send">📤 Στείλε</button>
   <button id="route" class="primary">Διαδρομή</button>
 </footer>
 
@@ -68,6 +69,7 @@
   <h2>Δεδομένα</h2>
   <p id="stats" class="hint"></p>
   <label class="filebtn">📥 Εισαγωγή αρχείου (CSV / JSON)<input id="file" type="file" multiple accept=".csv,.json,.geojson" hidden></label>
+  <button id="shareAll">📤 Στείλε όλη τη λίστα</button>
   <button id="export">💾 Αντίγραφο ασφαλείας</button>
   <p class="hint">Όλα μένουν μόνο σε αυτή τη συσκευή. Κράτα αντίγραφο πού και πού.</p>
   <div class="row"><span class="grow"></span><button data-close>Κλείσιμο</button></div>
