@@ -1,5 +1,5 @@
 // Δουλεύει και χωρίς σήμα: δίνει το αποθηκευμένο και ανανεώνει στο παρασκήνιο.
-const CACHE = 'pelates-v1';
+const CACHE = 'easydriver-v1';
 const FILES = ['./', 'index.html', 'style.css', 'core.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));

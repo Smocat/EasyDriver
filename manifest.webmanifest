@@ -1,6 +1,6 @@
 {
-  "name": "Πελάτες",
-  "short_name": "Πελάτες",
+  "name": "EasyDriver",
+  "short_name": "EasyDriver",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0f1720",

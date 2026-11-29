@@ -1,6 +1,6 @@
 'use strict';
 
-const KEY = 'pelates.v1';
+const KEY = 'easydriver.v1';
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
   const e = Object.assign(document.createElement(tag), props);
@@ -229,7 +229,7 @@ $('file').onchange = async ev => {
 };
 
 $('export').onclick = async () => {
-  const name = `pelates-${new Date().toISOString().slice(0, 10)}.json`;
+  const name = `easydriver-${new Date().toISOString().slice(0, 10)}.json`;
   const file = new File([JSON.stringify({ places }, null, 1)], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; }
