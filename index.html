@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Πελάτες">
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Πελάτες</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <input id="search" type="search" placeholder="Ψάξε πελάτη…" autocomplete="off" autocorrect="off">
+  <button id="add" class="primary" aria-label="Νέος πελάτης">＋</button>
+  <button id="menu" aria-label="Εισαγωγή και αντίγραφο">⋯</button>
+</header>
+
+<main>
+  <p id="empty" hidden></p>
+  <ul id="list"></ul>
+</main>
+
+<footer id="bar" hidden>
+  <span id="count"></span>
+  <button id="clear">Καθαρισμός</button>
+  <button id="route" class="primary">Διαδρομή</button>
+</footer>
+
+<dialog id="editDlg">
+  <form id="editForm">
+    <h2 id="editTitle"></h2>
+    <label>Όνομα πελάτη<input id="fName" required></label>
+    <label>Σημείωση<input id="fNote"></label>
+    <label>Τοποθεσία (συντεταγμένες, link ή διεύθυνση)<textarea id="fLoc" rows="2"></textarea></label>
+    <button type="button" id="here">📍 Είμαι εδώ τώρα</button>
+    <p id="locInfo" class="hint"></p>
+    <div class="row">
+      <button type="button" id="del" class="danger">Διαγραφή</button>
+      <span class="grow"></span>
+      <button type="button" data-close>Άκυρο</button>
+      <button class="primary">Αποθήκευση</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="routeDlg">
+  <h2>Διαδρομή</h2>
+  <p class="hint">Ξεκινάει από εκεί που βρίσκεσαι.</p>
+  <ol id="stops"></ol>
+  <label class="check"><input type="checkbox" id="roundTrip"> Υπολόγισε και την επιστροφή στην αφετηρία</label>
+  <label class="check"><input type="checkbox" id="useRoads"> Χρήση πραγματικών δρόμων (στέλνει τις συντεταγμένες στον δωρεάν server OSRM)</label>
+  <button id="optimize">⚡ Βέλτιστη σειρά</button>
+  <p id="routeInfo" class="hint"></p>
+  <div id="legs"></div>
+  <div class="row"><span class="grow"></span><button data-close>Κλείσιμο</button></div>
+</dialog>
+
+<dialog id="menuDlg">
+  <h2>Δεδομένα</h2>
+  <p id="stats" class="hint"></p>
+  <label class="filebtn">📥 Εισαγωγή αρχείου (CSV / JSON)<input id="file" type="file" multiple accept=".csv,.json,.geojson" hidden></label>
+  <button id="export">💾 Αντίγραφο ασφαλείας</button>
+  <p class="hint">Όλα μένουν μόνο σε αυτή τη συσκευή. Κράτα αντίγραφο πού και πού.</p>
+  <div class="row"><span class="grow"></span><button data-close>Κλείσιμο</button></div>
+</dialog>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
