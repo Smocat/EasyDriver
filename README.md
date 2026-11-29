@@ -2,7 +2,7 @@
 
 Οι πελάτες και τα πρακτορεία σου σε μια λίστα που ψάχνεται, με διαδρομές στο Google Maps. Δωρεάν web app για iPhone και Android, χωρίς App Store και χωρίς λογαριασμό.
 
-**▶ [Άνοιξε την εφαρμογή](https://stavrosg2.github.io/EasyDriver/)**
+**▶ [Άνοιξε την εφαρμογή](https://smocat.github.io/EasyDriver/)**
 
 <p>
   <img src="docs/list.jpg" width="280" alt="Η λίστα με πελάτες και πρακτορεία">
